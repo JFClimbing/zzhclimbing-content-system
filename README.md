@@ -254,3 +254,22 @@ Unregister-ScheduledTask -TaskName 'zzhclimbing-weekly-push' -Confirm:$false
 
 - `benchmark.md` —— 对标账号 **梦幻拍档**（户外装备党 · 4.0万粉）
 - `rubric-memo.md` —— OBS-001 / OBS-002 两条跨样本观察
+
+
+---
+
+## 运营数据归档（2026-12-17 补）
+
+| 位置 | 内容 |
+|---|---|
+| `data/dy_works_*.json` | 抖音作品逐条抓数（10-09 / 10-12 / 10-15 / 10-19 / 10-24 / 11-18 / 11-21 / 11-24 / 11-30 / 12-07） |
+| `data/dy_fans_check_*.json` | 抖音账号级（粉丝/获赞/关注） |
+| `data/dy_metrics_2026-12-07.json` / `dy_all_2026-12-07.json` | 12 月复盘用的派生表（含 CTR/完播/涨粉） |
+| `data/dy_works_export_2026-12-17.xlsx` | 创作者中心导出：作品列表 28 条（含完播、5s 完播、封面点击率） |
+| `data/dy_30d_2026-12-17.xlsx` | 创作者中心导出：30 天逐日全量指标（11-17~12-16） |
+| `data/xhs_notes_export_2026-12-17.xlsx` | 小红书创作服务平台导出：笔记明细（曝光/观看/点击率/互动） |
+| `predictions/` | 每条视频的预测文件（打分 + 命中桶 + 中枢） |
+| `scripts/` | 每条视频的脚本/字幕 |
+| `reports/` | 11 月月报、滚动 30 天月报、12 月双平台阶段复盘、五条素材预测、发布文案审核表、13/18 号文案、合集方案、1k 粉预测（md + docx） |
+
+**不提交**：`.auth-edge/`（880MB 登录态，等同账号密码）、`.cheat-cache/`、`AGENTS.local.md`。`.gitignore` 已排除。

@@ -111,39 +111,121 @@ EXTRACT_JS = """
 
 
 def num(v):
+    """创作者中心原始文本 → 数字。
+
+    ⚠️ 不能用 `replace("万", "0000")`：`'3.3万'` 会变成 `'3.30000'`，解析成 **3.3**，
+    整整小 10000 倍 —— 播放增量、对答案偏差%、区间判定会全部失真。
+    这里改成「后缀乘数」解析，支持 亿 / 万 / w / k（大小写），并容忍逗号、百分号、"+"。
+    """
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip().replace(",", "").replace("%", "").replace("+", "")
+    if not s or s in {"-", "--", "—"}:
+        return None
+    mult = 1.0
+    for suffix, m in (("亿", 1e8), ("万", 1e4), ("w", 1e4), ("W", 1e4),
+                      ("k", 1e3), ("K", 1e3)):
+        if s.endswith(suffix):
+            s = s[:-len(suffix)].strip()
+            mult = m
+            break
     try:
-        return float(str(v).replace("%", "").replace(",", "").replace("万", "0000"))
-    except Exception:
+        return float(s) * mult
+    except ValueError:
         return None
 
 
-def _wait_login(page, timeout=360):
+# 登录界面判据：只要还停在扫码/验证码界面，就**绝不能**导航 —— 会打断扫码、二维码失效
+LOGIN_UI_JS = """
+() => {
+  const t = (document.body ? document.body.innerText : '') || '';
+  for (const k of ['扫码登录', '验证码登录', '手机号登录', '密码登录',
+                   '请使用抖音扫码', '二维码已失效', '登录后查看更多']) {
+    if (t.includes(k)) return true;
+  }
+  return !!document.querySelector(
+    '[class*="login-panel"], [class*="login_panel"], [class*="login-modal"],' +
+    '[class*="qrcode"], [class*="qr-code"]');
+}
+"""
+
+# 「已登录」的正面证据：创作者中心外壳（左侧导航）——登录页没有这套导航。
+# 用页面内容而不是 URL 判断"是否已登录"，才不会在用户还没扫码时就抢跑导航。
+SHELL_JS = """
+() => {
+  const t = (document.body ? document.body.innerText : '') || '';
+  return t.includes('内容管理') &&
+         (t.includes('收入变现') || t.includes('创作服务') || t.includes('数据中心'));
+}
+"""
+
+
+def _probe(page, js, default):
+    """跑一段 JS，出错一律返回 default（页面正在跳转时 evaluate 会抛）。"""
+    try:
+        return bool(page.evaluate(js))
+    except Exception:                                     # noqa: BLE001
+        return default
+
+
+def _wait_login(page, timeout=360, renav_gap=4.0, max_renav=30):
     """等待登录完成（浏览器可见，用户扫码/验证码）。
 
-    坑：登录成功后抖音会跳到创作者中心**首页**，而不是我们请求的作品管理页。
-    原版只等作品卡片的 selector，于是永远等不到、白等到超时。
-    修法：一旦发现"已离开登录页且人在 creator.douyin.com"，就重新导航回
-    作品管理页，再去找卡片。
+    坑一：登录成功后抖音会跳到创作者中心**首页**，而不是我们请求的作品管理页，
+    只在原地等作品卡片的 selector，会白等到超时。
+    坑二（2026-10-12 实测）：原版用一次性的 `reentered` 标志 + 判据
+    `"creator.douyin.com" in url and "login" not in url`。可这个判据在**还没登录**
+    时就成立（登录浮层同样在 creator.douyin.com、URL 里也没有 "login"）→ 它在用户
+    扫码之前就抢跑一次导航；等用户真正登录、落到首页之后，循环再也不会重新导航，
+    于是必然超时。实测证据：那次运行报「等待登录超时」，但 `.auth-edge` 里
+    `sessionid` / `sid_tt` / `uid_tt` / `x_tt_token` 全套都在 —— 登录其实成功了。
+    修法：① 在登录界面（LOGIN_UI_JS 命中）里**绝不导航**，不打断扫码；
+    ② 只有拿到「已登录」的正面证据（SHELL_JS 命中创作者中心外壳）且人不在作品
+       管理页时，才**周期性**导航回去（不再是一次性）。
     """
     print("⏳ 请在弹出的 Edge 里完成抖音创作者中心登录（扫码 / 验证码）…",
           flush=True)
     deadline = time.time() + timeout
-    reentered = False
+    target = URL.rstrip("/")
+    last_nav = 0.0
+    navs = 0
+    hits = 0
+    announced = False
     while time.time() < deadline:
         if page.query_selector('div[class*="video-card-content"]') or \
            page.query_selector('div[class*="list-scroll"]'):
-            print("✅ 已进入作品管理页", flush=True)
-            return True
-        url = page.url or ""
-        if not reentered and "creator.douyin.com" in url and "login" not in url:
-            print("✅ 检测到已登录，重新进入作品管理页…", flush=True)
-            try:
-                page.goto(URL, wait_until="domcontentloaded", timeout=90000)
-            except Exception as exc:                      # noqa: BLE001
-                print(f"   ⚠️ 重新导航失败：{exc}", flush=True)
-            reentered = True
-            time.sleep(3)
+            # 容器出现 ≠ 内容渲染完：SPA 换页时容器会先出现，卡片随后才挂上。
+            # 要求连续两次看到，避免"刚报成功就抓到 0 条"。
+            hits += 1
+            if hits >= 2:
+                print("✅ 已进入作品管理页", flush=True)
+                return True
+            time.sleep(1.5)
             continue
+        hits = 0
+        url = (page.url or "").split("#")[0].rstrip("/")
+        # 已经在作品管理页：原地等卡片渲染（此时重载只会打断加载）
+        if "creator.douyin.com" in url and url != target:
+            # 页面正在跳转时读不到 → 一律当作"登录中"，宁可不动作
+            on_login_ui = _probe(page, LOGIN_UI_JS, True)
+            logged_in = _probe(page, SHELL_JS, False)
+            if logged_in and not on_login_ui and time.time() - last_nav >= renav_gap:
+                if not announced:
+                    print("✅ 检测到已登录，重新进入作品管理页…", flush=True)
+                    announced = True
+                try:
+                    page.goto(URL, wait_until="domcontentloaded", timeout=90000)
+                except Exception as exc:                  # noqa: BLE001
+                    print(f"   ⚠️ 重新导航失败：{exc}", flush=True)
+                last_nav = time.time()
+                navs += 1
+                if navs >= max_renav:                     # 兜底：别无限刷页面
+                    print("   ⚠️ 重新导航次数过多，放弃。", flush=True)
+                    return False
+                time.sleep(3)
+                continue
         time.sleep(2)
     return False
 
@@ -174,11 +256,23 @@ def scrape(page, rounds=25):
 
 
 def parse(cards):
+    """卡片 → 快照条目。
+
+    ⚠️ 平台对**不同年龄**的视频显示**不同指标组**（2026-10-12 实测）：
+      · 新视频（发布约 48h 内）：弹幕 / 封面点击率 / **平均播放占比**
+      · 老视频：完播率 / 2秒跳出率
+    因此除了 `raw`（只留 METRIC_ORDER 这 8 键，保持向后兼容：print_table /
+    print_diff / auto_check 都读它），另存一份 `metrics_all` = 卡片上抓到的全部
+    标签。**「平均播放占比」就是判断"这条是不是太长了"的那个后台指标**
+    （平均观看时长 ÷ 视频总长），旧版 parse() 会把它丢掉 → 时长问题就没数据可答。
+    """
     out = []
     for c in cards:
         title = (c.get("title") or "").split("\n")[0].strip()
-        m = {k: c.get("metrics", {}).get(k, "-") for k in METRIC_ORDER}
-        out.append({"title": title[:120], "raw": m, "images": None,
+        allm = dict(c.get("metrics", {}) or {})
+        m = {k: allm.get(k, "-") for k in METRIC_ORDER}
+        out.append({"title": title[:120], "raw": m, "metrics_all": allm,
+                    "images": None,
                     "date": c.get("publish_date", ""), "duration": c.get("duration", ""),
                     "sched": "", "status": "published", "pinned": False})
     return out
@@ -210,6 +304,12 @@ def print_table(posts):
         print(f"{p.get('duration', ''):>6} {p['title'][:22]:<22}{r['播放']:>7}{r['点赞']:>6}"
               f"{r['评论']:>5}{r['分享']:>5}{r['收藏']:>5}"
               f"{r['完播率']:>9}{r['2秒跳出率']:>9}{r['吸粉量']:>6}  {p.get('date', '')}")
+        # 新视频那组指标（弹幕 / 封面点击率 / 平均播放占比）不在 METRIC_ORDER 里，
+        # 单独缩进一行打印 —— 不撑宽上面的固定表头，也让「平均播放占比」可见。
+        extra = [f"{k} {v}" for k, v in (p.get("metrics_all") or {}).items()
+                 if k not in METRIC_ORDER]
+        if extra:
+            print("       ↳ " + " · ".join(extra))
 
 
 def key(p):

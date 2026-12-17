@@ -26,8 +26,11 @@
 !.cheat-hooks/prediction_lock.py
 .debug/
 
-# ── Claude Code 本地配置（含机器相关路径 / 个人 permission）──
+# ── Claude Code / DSH 本地配置（含机器相关路径 / 个人 permission）──
 .claude/
+# AGENTS.local.md = DSH 的项目级「本地叠加」指令（只写本机：python 路径、登录态、
+# 已知坑），不该进公开仓库 —— 机器相关的路径不提交是本文件的既定原则。
+AGENTS.local.md
 
 # ── Python（adapter / 工具脚本跑过留下）──
 __pycache__/

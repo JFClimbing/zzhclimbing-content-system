@@ -2,6 +2,16 @@
   "schema_version": "1.4",
   "skill_version": "1.0.0",
   "rubric_version": "v0",
+  "rubric_invalidation": {
+    "flagged_at": "2026-10-19T11:20:00+08:00",
+    "rubric_version": "v0",
+    "reason": "OBS-006：假设① 收藏率≥1%（实绩 0.394%）与假设③ 主页访问率≥3%（实绩 2.19%）两条反向，触发预测文件自带的『≥2 条反向 → v0 系统性偏差』判废条件；同时中枢 5,000 低估 49%（实绩 9,894）。",
+    "required_before_next_bump": [
+      "收藏率假设下调至 0.4–0.6%（除非设计可截图资产）",
+      "主页访问率目标下调至 2%，或改用吸粉率作转化指标",
+      "同类『装备横评 + 搜索词』内容中枢上调至 8,000–9,000"
+    ]
+  },
   "content_form": "tutorial-builder",
   "typical_duration_seconds": 240,
   "target_publish_cadence_days": 7,
@@ -9,8 +19,8 @@
   "benchmark_status": "imported",
   "benchmark_name": "梦幻拍档",
   "benchmark_sample_count": 6,
-  "baseline_plays": 1594,
-  "calibration_samples": 0,
+  "baseline_plays": 2877,
+  "calibration_samples": 3,
   "data_collection": "adapter",
   "pool_status": "markdown",
   "data_layer": "markdown",
@@ -23,15 +33,92 @@
   ],
   "last_bump_at": null,
   "last_bump_self_audited": false,
-  "last_published_at": null,
-  "last_published_file": null,
-  "last_retro_at": null,
+  "last_published_at": "2026-10-14T19:16:00+08:00",
+  "last_published_file": "predictions/2026-10-13_ee169f60a7f7_grigri家族横评.md",
+  "last_retro_at": "2026-12-01T00:05:00+08:00",
+  "last_prediction_at": "2026-12-06T20:18:27+08:00",
+  "last_prediction_file": "predictions/2026-12-06_26880e5bd7ba_快速take.md",
   "last_trends_run_at": null,
   "last_trends_added_count": 0,
-  "last_prediction_self_scored": false,
-  "last_self_scored_at": null,
-  "consecutive_directional_errors": [],
-  "pending_retros": [],
+  "last_prediction_self_scored": true,
+  "last_self_scored_at": "2026-11-24T19:05:00+08:00",
+  "consecutive_directional_errors": [
+    "low"
+  ],
+  "pending_retros": [
+    {
+      "prediction_file": "predictions/2026-11-24_1772a97e5326_保护手法四种.md",
+      "title": "保护手法有 4 种，新手只会用错的那种",
+      "predicted_at": "2026-11-24T19:05:00+08:00",
+      "headline_bucket": "小爆（8,631–28,770）",
+      "center_estimate": 9000,
+      "due_at": "2026-11-28T21:00:00+08:00",
+      "status": "done",
+      "scheduled_publish_at": "2026-11-25T21:00:00+08:00",
+      "scheduled_publish_note": "用户 2026-11-24 确认：本期（讲“怎么保护”）11-25 发，姊妹篇（讲“错在哪”）11-28 发。钟点建议 21:00。",
+      "pair_with": "predictions/2026-11-24_6d9486ef0cfa_顶绳三个错误.md",
+      "note": "与姊妹篇构成天然 A/B（同题材同人物同周，只差结构）。复盘时两篇一起做。",
+      "retro_at": "2026-12-01T00:05:00+08:00",
+      "actual": {
+        "dy_plays": 12000,
+        "dy_likes": 317,
+        "dy_comments": 20,
+        "dy_collects": 120,
+        "dy_shares": 109,
+        "dy_fans": 37,
+        "xhs_views": 952,
+        "xhs_likes": 45,
+        "xhs_comments": 7,
+        "xhs_collects": 24,
+        "xhs_shares": 17
+      },
+      "verdict": "命中桶内；高于中枢但未破桶顶。",
+      "ratio_vs_pair": 2.6
+    },
+    {
+      "prediction_file": "predictions/2026-11-24_6d9486ef0cfa_顶绳三个错误.md",
+      "title": "顶绳保护的 3 个错误，老手也犯",
+      "predicted_at": "2026-11-24T18:27:00+08:00",
+      "headline_bucket": "命中（2,877–8,631）",
+      "center_estimate": 6800,
+      "due_at": "2026-12-01T21:00:00+08:00",
+      "status": "done",
+      "scheduled_publish_at": "2026-11-28T21:00:00+08:00",
+      "scheduled_publish_note": "用户 2026-11-24 调整排期：姊妹篇改为 11-28 发（原定 11-25 让给“讲怎么保护”那期）。",
+      "pair_with": "predictions/2026-11-24_1772a97e5326_保护手法四种.md",
+      "note": "T+3 = 12-01。与姊妹篇一起复盘，用于对比「教对的」vs「纠错的」结构。",
+      "retro_at": "2026-12-01T00:05:00+08:00",
+      "actual": {
+        "dy_plays": 4611,
+        "dy_likes": 114,
+        "dy_comments": 2,
+        "dy_collects": 8,
+        "dy_shares": 33,
+        "dy_fans": 15,
+        "xhs_views": 689,
+        "xhs_likes": 40,
+        "xhs_comments": 2,
+        "xhs_collects": 8,
+        "xhs_shares": 4
+      },
+      "verdict": "命中桶内；低于中枢 32%（方向判错）。",
+      "ratio_vs_pair": 0.38
+    },
+    {
+      "file": "predictions/2026-12-06_26880e5bd7ba_快速take.md",
+      "article_id": "26880e5bd7ba",
+      "title": "快速 take 有两个方法，第二个更快",
+      "predicted_at": "2026-12-06T20:18:27+08:00",
+      "predicted_composite": 7.71,
+      "predicted_bucket": "命中",
+      "predicted_central": 6200,
+      "status": "pending",
+      "scheduled_publish_at": null,
+      "due_at": null,
+      "verdict": null,
+      "actual": null
+    }
+  ],
   "shoots": [],
   "in_progress_session": null,
   "initialized_at": "2026-10-09T14:09:33+08:00",
@@ -42,15 +129,57 @@
     "douyin_uid": null,
     "region": "广西·桂林",
     "bio": "不止攀岩｜户外攀登工作室 勇气不止于岩壁，脚步终抵向山巅。",
-    "works": 4,
-    "fans": 67,
-    "likes": 187,
+    "works": 23,
+    "fans": 702,
+    "likes": 2895,
     "following": 5,
-    "note": "身份于 2026-10-09 从抖音站内实抓确认（非用户口述）。抓数前必须确认创作者中心登录的是本号（本项目只认 zzhclimbing）。"
+    "note": "身份于 2026-10-09 从抖音站内实抓确认（非用户口述）。抓数前必须确认创作者中心登录的是本号（本项目只认 zzhclimbing）。历史：10-09 = fans 67 / works 4 / likes 187；10-12 21:05 主页实时 = 151 / 5 / 378；10-14 末（创作者中心粉丝模块，每日10点更新）= 229。2026-10-15T23:30 更新：fans=265（用户从 App 实时提供）、likes=697（= 六条作品点赞合计，同口径）、works=6。2026-10-19T11:05 实抓更新：works=7（新增 10-17 20:28「Grigri为什么会失效？」无预测）、likes=815（七条作品点赞合计，同口径）、七条播放合计 38,117；fans=312（2026-10-19T11:19 实抓；主页 douyin.com/user/self 与创作者中心首页双向一致，10-15 的 265 → 净增 +47，全部来自老片长尾：ATC +26、Grigri +15、清洗 +3、锁门 +1、型or形 +1，新片 0）。⚠️ 创作者中心「总粉丝量」是每日 10 点更新的前一日值，比 App 慢一天。 2026-10-24T22:30 实抓更新：works=9（新增 10-21 19:30「辅助管式保护器…」04:16、10-23 20:39 图文「不止攀岩工作室开放」）、fans=355（主页 douyin.com/user/self 实抓；10-19 的 312 → 净增 +43）、likes=1008（九条作品点赞合计，同口径）、九条播放合计 61,948。新片 10-21 辅助管式保护器 T+3 播放 19,300 / 赞 96 / 藏 14 / 吸粉 6 / 封面点击率 22.73% / 平均播放占比 2.99% —— 高播放低转化，无锁定盲预测。创作者中心粉丝模块本次返回空，仅主页单源；吸粉合计 335 vs 账号 355 差 20（非视频来源），口径正常。",
+    "stats_captured_at": "2026-11-30"
   },
   "content_media": "mixed",
+  "published_without_prediction": [
+    {
+      "published": "2026-10-17T20:28:00+08:00",
+      "title": "Grigri为什么会失效？…",
+      "duration": "03:05",
+      "note": "发布时未跑盲预测（cheat-predict 未执行），校准环缺一个样本；已记入流程缺口，下一条发布前必须补盲预测。"
+    },
+    {
+      "published": "2026-10-21T19:30:00+08:00",
+      "title": "辅助管式保护器，到底好不好用？…",
+      "duration": "04:16",
+      "platform_id": "7699028474867223731",
+      "note": "发布前只做了盲打分（ER4 HP2 QL4 NA4 AB3 SR3 SAT3 = 6.57）与自估 7.14，预测文件未落盘 → 不计入校准池。T+3 实绩 19,300 播放，是我预测（7,400–9,400）的 2.06 倍。流程缺口第二次。"
+    },
+    {
+      "published": "2026-10-23T20:39:00+08:00",
+      "title": "不止攀岩工作室开放。#攀岩 #攀岩工作室开放…",
+      "duration": "图文",
+      "platform_id": null,
+      "note": "图文形态，暂不在视频 rubric 覆盖范围；T+1 播放 134（冷启动弱），记录以免漏样本。"
+    },
+    {
+      "published": "2026-11-19T19:30:00+08:00",
+      "title": "攀岩进阶我都需要什么？",
+      "duration": "02:49",
+      "platform_id": null,
+      "note": "发布前做了盲打分（ER3 HP3 QL3 NA3 AB4 SR2 SAT3 = 6.00）与 bucket 中枢 ~3,600，但预测文件未落盘（scripts/2026-11-19_57057b6f70db_toprope_atc_grigri.md 只有稿、predictions/ 无对应文件）→ 不计入校准池。T+8 实绩：抖音播放 2,877 / 吸粉 18；小红书观看 547 / 涨粉 10。流程缺口第三次。"
+    }
+  ],
   "_local_extensions": [
     "account — 账号身份块（原 schema 无此字段）。存在的理由：本项目组的另一个项目没记账号标识，导致 2026-10-09 无法判断 zzhclimbing 属于哪个项目。",
-    "content_media — 图文/视频形态（mixed）。影响复盘窗口选择：视频走 T+3，图文走 T+7~T+30。"
-  ]
+    "content_media — 图文/视频形态（mixed）。影响复盘窗口选择：视频走 T+3，图文走 T+7~T+30。",
+    "published_without_prediction — 已发布但未跑盲预测的作品清单（原 schema 无此字段）。存在的理由：2026-10-17 的「Grigri为什么会失效？」发布时跳过了 cheat-predict，若不记录，校准池会静默漏样本。",
+    "rubric_invalidation — rubric 判废标记（原 schema 无此字段）。存在的理由：2026-10-19 T+5 复盘触发『≥2 条假设反向 → v0 系统性偏差』条件，若不落盘，下一轮 bump 会以为 v0 仍然可信而只调权重。",
+    "pending_retros[].pair_with / scheduled_publish_at — 双篇 A/B 排期（原 schema 无此字段）。存在的理由：2026-11-24 出现「同题材两期连着发」的排期，两篇的复盘必须成对比较，否则会分别归因错。",
+    "latest_account_stats — 最近一次抓取的大盘快照（原 schema 无此字段）。存在的理由：2026-12-01 复盘需要拿 6 天粉丝增量（627→702）做增长归因，数字散落在 data/ 的多个 json 里，不落一个快照下次还得重算。",
+    "account.stats_captured_at：account 里 works/fans/likes 三个数字对应的抓取日期；2026-11-30 实抓 works=23（含1条定时未发）、fans=702、likes=2895。"
+  ],
+  "last_published_video_folder": null,
+  "last_published_platform_id": "pending",
+  "last_retro_files": [
+    "predictions/2026-11-24_1772a97e5326_保护手法四种.md",
+    "predictions/2026-11-24_6d9486ef0cfa_顶绳三个错误.md"
+  ],
+  "last_retro_report": "复盘_2026-12-01.md"
 }
