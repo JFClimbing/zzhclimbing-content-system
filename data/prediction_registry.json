@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "ee169f60a7f7",
+      "title": "Grigri 也会失效？三款保护器一次讲清",
+      "real_title": "Grigri居然也会失效？ Grigri家族目前产品除Grigri外还有Grigri++和Neox，关于三款保护器的横向对比可以跳转视频最后。",
+      "status": "done",
+      "published": "2026-10-14",
+      "check_at": "2026-10-17",
+      "retro_at": "2026-10-19",
+      "match": "Grigri居然也会失效",
+      "metrics": {
+        "播放": 5000
+      },
+      "range": {
+        "播放": [
+          3269,
+          9807
+        ]
+      },
+      "verdict": {
+        "播放": 9894,
+        "bucket": "小爆（贴边）",
+        "central_error_pct": -49,
+        "direction": "low",
+        "note": "超出命中上界 9807 仅 87 播放；中枢 5000 vs 实绩 9894（×1.98）"
+      },
+      "note": "2026-10-19 T+5d 复盘完成。match 已从过宽的 \"Grigri\" 收窄为 \"Grigri居然也会失效\"，避免把 2026-10-17 新片（953 播放，无预测）错配成本条。"
+    }
+  ]
+}

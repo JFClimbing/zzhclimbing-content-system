@@ -1,0 +1,186 @@
+{
+  "captured_at": "2026-10-12T21:00:00+08:00",
+  "captured_by": "Playwright + 系统 Edge，persistent context .auth-edge（本号 zzhclimbing）",
+  "sources": {
+    "account_period": "https://creator.douyin.com/creator-micro/data-center/operation",
+    "per_work_table": "https://creator.douyin.com/creator-micro/data-center/content （点「投稿列表」tab，JS 路由无 href）",
+    "works_manage": "https://creator.douyin.com/creator-micro/content/manage （tools/dy_review.py）",
+    "profile_live": "https://www.douyin.com/user/self"
+  },
+  "account_period": {
+    "period": "2026-10-05 ~ 2026-10-11",
+    "update_note": "数据权限自 2026-10-05 起生产；总量每日 12 点更新，作品/粉丝每日 10 点更新前一日",
+    "overview": {
+      "play_count": 4945,
+      "play_count_vs_peers": "优秀，超过 98% 同类作者",
+      "engagement_rate": "3.8%",
+      "engagement_vs_peers": "超过 94% 同类作者",
+      "completion_rate": "1.4%",
+      "completion_vs_peers": "低于 99% 同类作者",
+      "works_count": 3,
+      "works_vs_peers": "超过 84% 同类作者",
+      "fan_net_gain": 33,
+      "fan_vs_peers": "超过 98% 同类作者",
+      "play_analysis": "播放量 4,945，高于 98.21% 的同类创作者"
+    },
+    "top3_7d_new_plays": [
+      {"title": "主锁那么多，你真的会选吗？", "plays": 1361},
+      {"title": "这样的主锁，你还敢用吗？", "plays": 2663},
+      {"title": "ATC真的不好用吗？", "plays": 506}
+    ],
+    "works_stats": {
+      "submissions": 3,
+      "total_plays": 4945,
+      "total_likes": 146,
+      "total_shares": 17,
+      "total_comments": 9,
+      "five_sec_completion_rate": "44.66%",
+      "two_sec_bounce_rate": "35.85%",
+      "cover_ctr": "55.88%",
+      "avg_watch_seconds": 14.07
+    },
+    "fans_stats": {
+      "total_fans": 80,
+      "fan_net_gain": 33,
+      "new_follows": 34,
+      "unfollows": 1,
+      "returning_fans": 38,
+      "profile_portrait": "需粉丝数达 300 才可见（当前不可见）"
+    },
+    "submission_overview_default_filter": {
+      "note": "投稿分析页（同域 data-center/content 默认 tab）的条均口径，与上表周期略有差异，仅供参照",
+      "period_submissions": 5,
+      "avg_ctr": "13.53%",
+      "avg_5s_completion": "32.69%",
+      "avg_2s_bounce": "39.35%",
+      "avg_watch_seconds": 11.87,
+      "median_plays": 1493,
+      "avg_likes": 47,
+      "avg_comments": 4,
+      "avg_shares": 6,
+      "play_mean": 1554.8,
+      "play_max": 2663,
+      "play_min": 506
+    }
+  },
+  "works_per_work_table": {
+    "columns": ["作品名称与发布时间", "审核状态", "播放量", "完播率", "5s完播率", "封面点击率",
+                "2s跳出率", "平均播放时长", "点赞量", "分享量", "评论量", "收藏量",
+                "主页访问量", "粉丝增量"],
+    "rows": [
+      {
+        "title": "ATC真的不好用吗？",
+        "published_at": "2026-10-11 21:30",
+        "duration_class": "3-5min视频",
+        "audit": "通过",
+        "plays": 7101,
+        "completion_rate": "0.92%",
+        "five_sec_completion": "38.35%",
+        "cover_ctr": "13.41%",
+        "two_sec_bounce": "32.28%",
+        "avg_watch": "17秒",
+        "likes": 150,
+        "shares": 32,
+        "comments": 16,
+        "collects": 40,
+        "profile_visits": 28,
+        "fan_delta": 70
+      },
+      {
+        "title": "这样的主锁，你还敢用吗？",
+        "published_at": "2026-10-08 19:30",
+        "duration_class": "1-3min视频",
+        "audit": "通过",
+        "plays": 3029,
+        "completion_rate": "0.85%",
+        "five_sec_completion": "42.52%",
+        "cover_ctr": "-",
+        "two_sec_bounce": "23.94%",
+        "avg_watch": "10秒",
+        "likes": 59,
+        "shares": 6,
+        "comments": 3,
+        "collects": 3,
+        "profile_visits": 70,
+        "fan_delta": 10
+      },
+      {
+        "title": "主锁那么多，你真的会选吗？",
+        "published_at": "2026-10-05 19:30",
+        "duration_class": "1-3min视频",
+        "audit": "通过",
+        "plays": 1467,
+        "completion_rate": "2.11%",
+        "five_sec_completion": "35.41%",
+        "cover_ctr": "-",
+        "two_sec_bounce": "39.07%",
+        "avg_watch": "16秒",
+        "likes": 54,
+        "shares": 1,
+        "comments": 2,
+        "collects": 9,
+        "profile_visits": 47,
+        "fan_delta": 7
+      },
+      {
+        "title": "玩攀岩两年，锁门我总算搞清楚了",
+        "published_at": "2026-10-02 19:30",
+        "duration_class": "1-3min视频",
+        "audit": "通过",
+        "plays": 1547,
+        "completion_rate": "1.16%",
+        "five_sec_completion": "26.23%",
+        "cover_ctr": "-",
+        "two_sec_bounce": "48.95%",
+        "avg_watch": "10秒",
+        "likes": 49,
+        "shares": 4,
+        "comments": 2,
+        "collects": 10,
+        "profile_visits": 62,
+        "fan_delta": 10
+      },
+      {
+        "title": "攀岩主锁的型or形？一篇视频讲清楚",
+        "published_at": "2026-09-30 20:33",
+        "duration_class": "1-3min视频",
+        "audit": "通过",
+        "plays": 1801,
+        "completion_rate": "2.17%",
+        "five_sec_completion": "31.55%",
+        "cover_ctr": "-",
+        "two_sec_bounce": "44.26%",
+        "avg_watch": "11秒",
+        "likes": 66,
+        "shares": 14,
+        "comments": 13,
+        "collects": 18,
+        "profile_visits": 149,
+        "fan_delta": 38
+      }
+    ]
+  },
+  "works_manage_snapshot": {
+    "note": "tools/dy_review.py 于 2026-10-12 21:00 抓取，写入 data/dy_works_2026-10-12.json；与投稿列表一致（差 ≤8）",
+    "plays": {"ATC": 7109, "清洗保养": 3029, "选型": 1467, "锁门": 1547, "型or形": 1801},
+    "atc_extra_metrics": {"弹幕": 0, "封面点击率": "13.41%", "平均播放占比": "6.73%"},
+    "atc_play_trajectory_2026-10-12": ["12:08 -> 3921", "12:50 -> 4227", "21:00 -> 7109", "21:05 -> 7124"]
+  },
+  "profile_live": {
+    "read_at": "2026-10-12T21:05:00+08:00",
+    "nickname": "Neverest 不止攀岩",
+    "douyin_id": "zzhclimbing",
+    "region": "广西·桂林",
+    "following": 5,
+    "fans": 151,
+    "likes": 378,
+    "works": 5
+  },
+  "caveats": [
+    "投稿列表「粉丝增量」为单条累计口径，5 条相加 135 ≠ 账号 151，不可相加。",
+    "周期页「封面点击率 55.88%」与单条「封面点击率 13.41%」分母不同，不可跨口径比较。",
+    "后台「完播率」周期加权值 1.4%；单条完播率 0.85%~2.17%。",
+    "数据权限自 2026-10-05 起，09-30/10-02 两条无周期内数据。",
+    "「平均播放时长」单条 10~17 秒，而视频时长 1:54~4:15，时长差 2.2 倍只换来 1.7 倍观看时长。"
+  ]
+}
